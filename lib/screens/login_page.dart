@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate_plus/flutter_animate.dart';
+import 'package:login_page/widgets/MyTextField.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key, required this.title});
@@ -65,48 +66,15 @@ class _LoginPageState extends State<LoginPage> {
                   .fade(delay: 500.ms) // 0.5초 딜레이 후 fadeIn() 실행
                   .slideX(begin: 2, end: 0), // 오른쪽에서 왼쪽으로 슬라이드
               const SizedBox(height: 25),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 25),
-                child: TextField(
-                  decoration: InputDecoration(
-                    // 입력 공간 꾸미기
-                    enabledBorder: OutlineInputBorder(
-                      // 입력 공간이 활성화 되어 있지만 포커스되어 있지 않는 경우 테두리 스타일
-                      borderSide: BorderSide(color: Colors.white),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      // 입력 공간이 활성화 되어 있고, 포커스되어 있는 경우 테두리 스타일
-                      borderSide: BorderSide(color: Colors.grey.shade400),
-                    ),
-                    fillColor: Colors.grey.shade200, // 입력을 받는 구간의 기본 색
-                    filled: true,
-                    hintText: "유저 이름",
-                    hintStyle: TextStyle(color: Colors.grey[500]),
-                  ),
-                ),
-              ),
+              const Mytextfield(
+                hintText: "유저 이름",
+                obscureText: false,
+              ).animate().fade().slideX(begin: -3, end: 0, duration: 900.ms),
               const SizedBox(height: 25),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 25),
-                child: TextField(
-                  obscureText: true, // 비밀번호 보안기능 활성화
-                  decoration: InputDecoration(
-                    // 입력 공간 꾸미기
-                    enabledBorder: OutlineInputBorder(
-                      // 입력 공간이 활성화 되어 있지만 포커스되어 있지 않는 경우 테두리 스타일
-                      borderSide: BorderSide(color: Colors.white),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      // 입력 공간이 활성화 되어 있고, 포커스되어 있는 경우 테두리 스타일
-                      borderSide: BorderSide(color: Colors.grey.shade400),
-                    ),
-                    fillColor: Colors.grey.shade200, // 입력을 받는 구간의 기본 색
-                    filled: true,
-                    hintText: "비밀번호",
-                    hintStyle: TextStyle(color: Colors.grey[500]),
-                  ),
-                ),
-              ),
+              const Mytextfield(
+                hintText: "비밀번호",
+                obscureText: true,
+              ).animate().fade().slideX(begin: 3, end: 0, duration: 900.ms),
             ],
           ),
         ),
