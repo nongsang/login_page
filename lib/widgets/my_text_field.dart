@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class Mytextfield extends StatelessWidget {
-  const Mytextfield({
+class MyTextField extends StatelessWidget {
+  const MyTextField({
     super.key,
     required this._hintText,
     required this._obscureText,

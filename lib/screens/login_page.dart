@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate_plus/flutter_animate.dart';
-import 'package:login_page/widgets/MyTextField.dart';
+import 'package:login_page/widgets/my_container.dart';
+import 'package:login_page/widgets/my_text_field.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key, required this.title});
@@ -66,25 +67,22 @@ class _LoginPageState extends State<LoginPage> {
                   .fade(delay: 500.ms) // 0.5초 딜레이 후 fadeIn() 실행
                   .slideX(begin: 2, end: 0), // 오른쪽에서 왼쪽으로 슬라이드
               const SizedBox(height: 25),
-              const Mytextfield(
+              const MyTextField(
                 hintText: "유저 이름",
                 obscureText: false,
               ).animate().fade().slideX(begin: -3, end: 0, duration: 900.ms),
               const SizedBox(height: 25),
-              const Mytextfield(
+              const MyTextField(
                 hintText: "비밀번호",
                 obscureText: true,
               ).animate().fade().slideX(begin: 3, end: 0, duration: 900.ms),
               const SizedBox(height: 25),
-              Container(
+              MyContainer(
                 width: 120,
                 height: 50,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white),
-                  borderRadius: BorderRadius.circular(20),
-                  color: Colors.orange[300],
-                ),
-                child: const Icon(Icons.arrow_forward),
+                backgroundColor: Colors.orange[300],
+                radius: 20,
+                icon: const Icon(Icons.arrow_forward),
               ).animate().fade(delay: 1000.ms),
               const SizedBox(height: 20),
               Row(
@@ -132,20 +130,13 @@ class _LoginPageState extends State<LoginPage> {
                     ],
                   ),
                   const SizedBox(width: 10),
-                  Container(
+                  MyContainer(
                         width: 50,
                         height: 50,
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.white),
-                          borderRadius: BorderRadius.circular(16),
-                          color: Colors.grey[200],
-                          image: DecorationImage(
-                            image: AssetImage(
-                              "$_assetsPath${_assetsImagesPath}codingchef3.png",
-                            ),
-                            fit: BoxFit.fill,
-                          ),
-                        ),
+                        backgroundColor: Colors.grey[200],
+                        radius: 16,
+                        imagePath:
+                            "$_assetsPath${_assetsImagesPath}codingchef3.png",
                       )
                       .animate()
                       .slideX(begin: 3, end: 0, duration: 300.ms)
