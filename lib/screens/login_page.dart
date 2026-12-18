@@ -75,6 +75,44 @@ class _LoginPageState extends State<LoginPage> {
                 hintText: "비밀번호",
                 obscureText: true,
               ).animate().fade().slideX(begin: 3, end: 0, duration: 900.ms),
+              const SizedBox(height: 25),
+              Container(
+                width: 120,
+                height: 50,
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.white),
+                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.orange[300],
+                ),
+                child: const Icon(Icons.arrow_forward),
+              ).animate().fade(delay: 1000.ms),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text("회원이 아니신가요?", style: TextStyle(color: Colors.grey[700]))
+                      .animate()
+                      .fade()
+                      .slideX(begin: -3, end: 0, duration: 300.ms),
+                  TextButton(
+                    onPressed: () {
+                      // 회원가입 기능
+                    },
+                    child:
+                        const Text(
+                          "가입",
+                          style: TextStyle(
+                            color: Colors.blue,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ).animate().fade().slideX(
+                          begin: 3,
+                          end: 0,
+                          duration: 300.ms,
+                        ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
