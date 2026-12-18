@@ -113,6 +113,48 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ],
               ),
+              const SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      const SizedBox(height: 30),
+                      const Text(
+                        "Powerd by CodingChef",
+                        style: TextStyle(fontSize: 11),
+                      ).animate().fade().slideX(
+                        begin: -3,
+                        end: 0,
+                        delay: 300.ms,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 10),
+                  Container(
+                        width: 50,
+                        height: 50,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white),
+                          borderRadius: BorderRadius.circular(16),
+                          color: Colors.grey[200],
+                          image: DecorationImage(
+                            image: AssetImage(
+                              "$_assetsPath${_assetsImagesPath}codingchef3.png",
+                            ),
+                            fit: BoxFit.fill,
+                          ),
+                        ),
+                      )
+                      .animate()
+                      .slideX(begin: 3, end: 0, duration: 300.ms)
+                      .animate(onPlay: (controller) => controller.repeat())
+                      // 표면에 금속성 반짝임 애니메이션
+                      .shimmer(delay: 1000.ms, duration: 1800.ms),
+                  const SizedBox(width: 20),
+                ],
+              ),
             ],
           ),
         ),
