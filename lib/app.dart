@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:login_page/screens/login_page.dart';
+import 'package:login_page/layout.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -10,7 +10,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Login Page',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const LoginPage(title: 'Login Page'),
+      home: const Layout(title: 'Login Page'),
     );
   }
 }
